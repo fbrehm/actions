@@ -395,7 +395,7 @@ jobs:
               grep -w debhelper-compat debian/control
           else
               echo "Invalid 'debian/control' - Build-Depends for 'debhelper-compat (= X)' is failing." >&2
-              ecit 5
+              exit 5
           fi
 
           echo '.'
@@ -795,7 +795,7 @@ jobs:
               grep -w debhelper-compat debian/control
           else
               echo "Invalid 'debian/control' - Build-Depends for 'debhelper-compat (= X)' is failing." >&2
-              ecit 5
+              exit 5
           fi
 
           echo '.'
