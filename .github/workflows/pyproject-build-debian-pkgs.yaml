@@ -802,16 +802,18 @@ jobs:
           if [[ -e "${{ inputs.password_file }}" && -x "${SIGNING_HOOK_SCRIPT}" ]] ; then
               echo "::notice title=build-debian-sorce-package::Building signed Debian binary package for ${PKG_NAME}-${BUILD_VERSION}"
               echo "::group::Building signed Debian binary packages"
-              echo "Executing: echo \"y\" | debuild --signing-hook=\"${SIGNING_HOOK_SCRIPT}\" --sign-keyid=\"${{ inputs.key_id }}\" --source-option=--ignore-bad-version -i"
+              cmd="echo \"y\" | debuild --signing-hook=\"${SIGNING_HOOK_SCRIPT}\" -us -uc -ui -i"
+              echo "Executing: ${cmd}"
               echo "."
-              echo "y" | debuild --signing-hook="${SIGNING_HOOK_SCRIPT}" --sign-keyid="${{ inputs.key_id }}" --source-option=--ignore-bad-version -i
+              eval ${cmd}
               echo "::endgroup::"
           else
               echo "::notice title=build-debian-sorce-package::Building unsigned Debian binary package for ${PKG_NAME}-${BUILD_VERSION}"
               echo "::group::Building unsigned Debian binary packages"
-              echo "Executing: debuild --ignore-bad-version -i --no-sign"
+              cmd="debuild --ignore-bad-version -i --no-sign"
+              echo "Executing: ${cmd}"
               echo "."
-              debuild --ignore-bad-version -i --no-sign
+              eval ${cmd}
               echo "::endgroup::"
           fi
 
