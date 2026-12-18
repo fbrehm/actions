@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.12.1] - 2026-12-18
+
+### Fixed
+
+* Fixed typo in `.github/workflows/pyproject-build-debian-pkgs.yaml`.
+
 ## [2.12.0] - 2026-10-16
 
 ### Added
@@ -201,6 +207,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 * Initial commit.
 
+[2.12.1]: https://github.com/fbrehm/actions/compare/v2.12...v2.12.1
 [2.12.0]: https://github.com/fbrehm/actions/compare/v2.11...v2.12
 [2.11.0]: https://github.com/fbrehm/actions/compare/v2.10...v2.11
 [2.10.0]: https://github.com/fbrehm/actions/compare/v2.9...v2.10
