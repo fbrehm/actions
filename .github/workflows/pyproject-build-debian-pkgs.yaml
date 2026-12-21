@@ -710,7 +710,7 @@ jobs:
         id: update-changelog
         shell: bash
         run: |
-          NEW_VERSION="${BUILD_VERSION}-${REVISION}"
+          NEW_VERSION="${BUILD_VERSION}.${REVISION}"
 
           echo -e "\nVersion to build: ${NEW_VERSION} - Builder: ${BUILDER}"
           msg="Build for ${{ matrix.distributor }} ${{ matrix.os_release }} - ${{ matrix.os_codename }}"
