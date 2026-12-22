@@ -833,7 +833,7 @@ jobs:
           echo "<-- EOF"
 
       - name: "Fixing Debian changes files"
-        uses: fbrehm/actions/.github/actions/prepare-debian-container@develop
+        uses: fbrehm/actions/.github/actions/fix-debian-changes@develop
         with:
           pkgs_dir: "debian/pkgs/${{ matrix.version_prefix }}"
 
