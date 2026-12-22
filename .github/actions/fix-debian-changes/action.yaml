@@ -351,10 +351,12 @@ runs:
         echo "Content of '${fixing_script}':"
         cat "${fixing_script}"
         echo "<--"
+        echo
         echo "."
 
+        echo "PKGS_DIR: '${PKGS_DIR}'"
         if [[ ! -d "${PKGS_DIR}" ]] ; then
-            echo "Directory '${PKGS_DIR}' not found." >&2
+            echo "Directory '${PKGS_DIR}' not found."
             exit 5
         fi
 
