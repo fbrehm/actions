@@ -342,7 +342,7 @@ runs:
       id: exec_fix_script
       shell: bash
       env:
-        PKGS_DIR=${{ inputs.pkgs_dir }}
+        PKGS_DIR: ${{ inputs.pkgs_dir }}
       run: |
         fixing_script="${{ steps.create_fix_script.outputs.fixing_script }}"
         echo "Fixing script: '${fixing_script}'"
