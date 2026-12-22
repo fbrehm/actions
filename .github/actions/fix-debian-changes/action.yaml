@@ -313,8 +313,8 @@ runs:
         	}
 
         	main() {
-                echo "Called: $0 $*"
-                echo
+        	    echo "Called: $0 $*"
+        	    echo
         	    init "$@"
 
         	    get_files
@@ -324,7 +324,14 @@ runs:
         	}
 
 
-        	main "$@"
+        	# main "$@"
+        	echo "Called: $0 $*"
+        	init "$1"
+
+        	get_files
+        	check_files
+        	create_new
+        	compare_and_swap
 
         	exit 0
 
@@ -340,6 +347,7 @@ runs:
         ls -l --color=always "${fixing_script}"
 
         echo "fixing_script=\"${fixing_script}\"" >> $GITHUB_OUTPUT
+        echo
 
     - name: "Executing fiixing script."
       id: exec_fix_script
@@ -347,8 +355,10 @@ runs:
       env:
         PKGS_DIR: ${{ inputs.pkgs_dir }}
       run: |
+        echo
         fixing_script="${{ steps.create_fix_script.outputs.fixing_script }}"
         echo "Fixing script: '${fixing_script}'"
+        echo
         ls -l --color=always "${fixing_script}"
         echo
         echo "Content of '${fixing_script}':"
