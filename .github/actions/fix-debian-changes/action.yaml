@@ -34,7 +34,7 @@ runs:
         	    CHANGES_FILE="$1"
 
         	    if [[ ! -f "${CHANGES_FILE}" ]] ; then
-        	        echo "File '${CHANGES_FILE}' not founf."
+        	        echo "File '${CHANGES_FILE}' not found."
         	        exit 5
         	    fi
         	    echo "Fixing '${CHANGES_FILE}' ..."
@@ -313,7 +313,10 @@ runs:
         	}
 
         	main() {
+                echo "Called: $0 $*"
+                echo
         	    init "$@"
+
         	    get_files
         	    check_files
         	    create_new
@@ -365,8 +368,8 @@ runs:
             fi
 
             echo
-            echo "Fixing '${changes_file}' ..."
-            "${fixing_script}" "${changes_file}"
+            echo "Executing: bash \"${fixing_script}\" \"${changes_file}\""
+            bash "${fixing_script}" "${changes_file}"
         done
 
         rm --force --verbose "${fixing_script}"
