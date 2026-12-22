@@ -31,7 +31,7 @@ runs:
         	declare -A FILE_SHA256=()
 
         	init() {
-        	    CHANGES_FILE="$1"
+        	    CHANGES_FILE="${1:-CHANGES_FILE}"
 
         	    if [[ ! -f "${CHANGES_FILE}" ]] ; then
         	        echo "File '${CHANGES_FILE}' not found."
@@ -378,6 +378,7 @@ runs:
             fi
 
             echo
+            export CHANGES_FILE="${changes_file}"
             echo "Executing: bash \"${fixing_script}\" \"${changes_file}\""
             bash "${fixing_script}" "${changes_file}"
         done
