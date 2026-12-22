@@ -347,12 +347,11 @@ runs:
         fixing_script="${{ steps.create_fix_script.outputs.fixing_script }}"
         echo "Fixing script: '${fixing_script}'"
         ls -l --color=always "${fixing_script}"
-        echo "."
+        echo
         echo "Content of '${fixing_script}':"
         cat "${fixing_script}"
         echo "<--"
         echo
-        echo "."
 
         echo "PKGS_DIR: '${PKGS_DIR}'"
         if [[ ! -d "${PKGS_DIR}" ]] ; then
@@ -365,8 +364,9 @@ runs:
                 continue
             fi
 
-            echo "."
+            echo
             echo "Fixing '${changes_file}' ..."
+            "${fixing_script}" "${changes_file}"
         done
 
         rm --force --verbose "${fixing_script}"

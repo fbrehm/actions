@@ -817,17 +817,17 @@ jobs:
               echo "::endgroup::"
           fi
 
-          echo '.'
+          echo ''
           echo "Generated stuff:"
           ls -lA --color=always ..
           echo "<-- EOF"
 
-          echo '.'
+          echo ''
           echo "Moving all to the right place ..."
           mkdir -pv debian/pkgs/${{ matrix.version_prefix }}
           mv -vi ../*.dsc ../*.tar.* ../*.build* ../*.changes ../*.deb debian/pkgs/${{ matrix.version_prefix }}
 
-          echo '.'
+          echo ''
           echo "Stuff now at the right place:"
           ls -lA --color=always debian/pkgs/*/*
           echo "<-- EOF"
