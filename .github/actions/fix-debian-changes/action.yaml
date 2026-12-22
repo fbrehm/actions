@@ -309,11 +309,11 @@ runs:
 
         	    cmd="mv --verbose --no-clobber \\"\${CHANGES_FILE}\\" \\"\${CHANGES_FILE_ORIG}\\""
         	    echo "Executing: \${cmd}"
-        	    # eval \${cmd}
+        	    eval \${cmd}
 
         	    cmd="mv --verbose --no-clobber \\"\${CHANGES_FILE_NEW}\\" \\"\${CHANGES_FILE}\\""
         	    echo "Executing: \${cmd}"
-        	    # eval \${cmd}
+        	    eval \${cmd}
         	}
 
         	main() {
