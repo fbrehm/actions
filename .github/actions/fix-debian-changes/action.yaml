@@ -52,6 +52,9 @@ runs:
         	    local section
         	    local priority
 
+        	    echo
+        	    echo "Collecting files in '\${CHANGES_FILE}' ..."
+
         	    IFS="
         	"
         	    in_files=
@@ -143,8 +146,8 @@ runs:
 
         	    # declare -p FILE_SIZE
         	    # declare -p FILE_MD5
-        	    declare -p FILE_SHA1
-        	    declare -p FILE_SHA256
+        	    # declare -p FILE_SHA1
+        	    # declare -p FILE_SHA256
         	}
 
         	create_new() {
@@ -324,14 +327,7 @@ runs:
         	}
 
 
-        	# main "\$@"
-        	echo "Called: \$0 \$*"
-        	init "\$1"
-
-        	get_files
-        	check_files
-        	create_new
-        	compare_and_swap
+        	main "\$@"
 
         	exit 0
 
@@ -361,10 +357,10 @@ runs:
         echo
         ls -l --color=always "${fixing_script}"
         echo
-        echo "Content of '${fixing_script}':"
-        cat "${fixing_script}"
-        echo "<--"
-        echo
+        # echo "Content of '${fixing_script}':"
+        # cat "${fixing_script}"
+        # echo "<--"
+        # echo
 
         echo "PKGS_DIR: '${PKGS_DIR}'"
         if [[ ! -d "${PKGS_DIR}" ]] ; then
