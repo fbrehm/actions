@@ -832,6 +832,11 @@ jobs:
           ls -lA --color=always debian/pkgs/*/*
           echo "<-- EOF"
 
+      - name: "Fixing Debian changes files"
+        uses: fbrehm/actions/.github/actions/prepare-debian-container@develop
+        with:
+          pkgs_dir: "debian/pkgs/${{ matrix.version_prefix }}"
+
       - name: 'Upload Source Package'
         id: upload-source-artifacts
         uses: actions/upload-artifact@v4
