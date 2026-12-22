@@ -31,18 +31,18 @@ runs:
         	declare -A FILE_SHA256=()
 
         	init() {
-        	    CHANGES_FILE="${1:-CHANGES_FILE}"
+        	    CHANGES_FILE="\${1}"
 
-        	    if [[ ! -f "${CHANGES_FILE}" ]] ; then
-        	        echo "File '${CHANGES_FILE}' not found."
+        	    if [[ ! -f "\${CHANGES_FILE}" ]] ; then
+        	        echo "File '\${CHANGES_FILE}' not found."
         	        exit 5
         	    fi
-        	    echo "Fixing '${CHANGES_FILE}' ..."
+        	    echo "Fixing '\${CHANGES_FILE}' ..."
 
-        	    cd $( dirname "${CHANGES_FILE}" )
-        	    CHANGES_FILE=$( basename "${CHANGES_FILE}" )
-        	    CHANGES_FILE_NEW="${CHANGES_FILE}.new"
-        	    CHANGES_FILE_ORIG="${CHANGES_FILE}.orig"
+        	    cd \$( dirname "\${CHANGES_FILE}" )
+        	    CHANGES_FILE=\$( basename "\${CHANGES_FILE}" )
+        	    CHANGES_FILE_NEW="\${CHANGES_FILE}.new"
+        	    CHANGES_FILE_ORIG="\${CHANGES_FILE}.orig"
         	}
 
         	get_files() {
@@ -56,44 +56,44 @@ runs:
         	"
         	    in_files=
 
-        	    for line in $(cat "${CHANGES_FILE}" ) ; do
-        	        if echo "${line}" | grep --perl-regexp --ignore-case --quiet '^Files:$' ; then
+        	    for line in \$(cat "\${CHANGES_FILE}" ) ; do
+        	        if echo "\${line}" | grep --perl-regexp --ignore-case --quiet '^Files:\$' ; then
         	            in_files="y"
         	            echo "In files section ..."
         	            continue
         	        fi
-        	        if [[ "${in_files}" ]] ; then
-        	            if echo "${line}" | grep --perl-regexp --ignore-case --quiet '^\S' ; then
+        	        if [[ "\${in_files}" ]] ; then
+        	            if echo "\${line}" | grep --perl-regexp --ignore-case --quiet '^\S' ; then
         	                echo "And out."
         	                break
         	            fi
-        	            # echo "Evaluating line '${line}' ..."
-        	            if echo "${line}" | grep --perl-regexp --ignore-case --quiet '^\s[0-9a-f]+\s+\d+\s+\S+\s+\S+\s+' ; then
+        	            # echo "Evaluating line '\${line}' ..."
+        	            if echo "\${line}" | grep --perl-regexp --ignore-case --quiet '^\s[0-9a-f]+\s+\d+\s+\S+\s+\S+\s+' ; then
         	                echo "Searching for filename ..."
-        	                file=$( echo "${line}" | sed -e 's/^[ 	][ 	]*//' \
+        	                file=\$( echo "\${line}" | sed -e 's/^[ 	][ 	]*//' \
         	                                             -e 's/[0-9a-f][0-9a-f]*[ 	][ 	]*//i' \
         	                                             -e 's/^[1-9][0-9]*[ 	][ 	]*//i' \
         	                                             -e 's/^[^ 	][^ 	]*[ 	][ 	]*//' \
         	                                             -e 's/^[^ 	][^ 	]*[ 	][ 	]*//'
         	                     )
-        	                if [[ -n "${file}" ]] ; then
-        	                    echo "Found file '${file}'."
-        	                    FILES+=( "${file}" )
+        	                if [[ -n "\${file}" ]] ; then
+        	                    echo "Found file '\${file}'."
+        	                    FILES+=( "\${file}" )
 
-        	                    section=$( echo "${line}" | sed -e 's/^[ 	][ 	]*//' \
+        	                    section=\$( echo "\${line}" | sed -e 's/^[ 	][ 	]*//' \
         	                                                    -e 's/[0-9a-f][0-9a-f]*[ 	][ 	]*//i' \
         	                                                    -e 's/^[1-9][0-9]*[ 	][ 	]*//i' \
         	                                                    -e 's/[ 	].*//'
         	                            )
-        	                    FILE_SECTION["${file}"]="${section}"
+        	                    FILE_SECTION["\${file}"]="\${section}"
 
-        	                    priority=$( echo "${line}" | sed -e 's/^[ 	][ 	]*//' \
+        	                    priority=\$( echo "\${line}" | sed -e 's/^[ 	][ 	]*//' \
         	                                                     -e 's/[0-9a-f][0-9a-f]*[ 	][ 	]*//i' \
         	                                                     -e 's/^[1-9][0-9]*[ 	][ 	]*//i' \
         	                                                     -e 's/^[^ 	][^ 	]*[ 	][ 	]*//' \
         	                                                     -e 's/[ 	].*//'
         	                            )
-        	                    FILE_PRIORITY["${file}"]="${priority}"
+        	                    FILE_PRIORITY["\${file}"]="\${priority}"
 
         	                    file=
         	                else
@@ -121,23 +121,23 @@ runs:
         	    echo
         	    echo "Checking files ..."
 
-        	    for file in "${FILES[@]}" ; do
-        	        if [[ ! -f "${file}" ]] ; then
-        	            echo "File '${file}' does not exists." >&2
+        	    for file in "\${FILES[@]}" ; do
+        	        if [[ ! -f "\${file}" ]] ; then
+        	            echo "File '\${file}' does not exists." >&2
         	            exit 6
         	        fi
 
-        	        size=$( stat --format="%s"  "${file}" )
-        	        FILE_SIZE["${file}"]="${size}"
+        	        size=\$( stat --format="%s"  "\${file}" )
+        	        FILE_SIZE["\${file}"]="\${size}"
 
-        	        md5_sum=$( md5sum "${file}" | sed -e 's/[ 	].*//' )
-        	        FILE_MD5["${file}"]="${md5_sum}"
+        	        md5_sum=\$( md5sum "\${file}" | sed -e 's/[ 	].*//' )
+        	        FILE_MD5["\${file}"]="\${md5_sum}"
 
-        	        sha1_sum=$( sha1sum "${file}" | sed -e 's/[ 	].*//' )
-        	        FILE_SHA1["${file}"]="${sha1_sum}"
+        	        sha1_sum=\$( sha1sum "\${file}" | sed -e 's/[ 	].*//' )
+        	        FILE_SHA1["\${file}"]="\${sha1_sum}"
 
-        	        sha256_sum=$( sha256sum "${file}" | sed -e 's/[ 	].*//' )
-        	        FILE_SHA256["${file}"]="${sha256_sum}"
+        	        sha256_sum=\$( sha256sum "\${file}" | sed -e 's/[ 	].*//' )
+        	        FILE_SHA256["\${file}"]="\${sha256_sum}"
 
         	    done
 
@@ -157,9 +157,9 @@ runs:
         	    local file
 
         	    echo
-        	    echo "Creating '${CHANGES_FILE_NEW}' ..."
+        	    echo "Creating '\${CHANGES_FILE_NEW}' ..."
 
-        	    cp /dev/null "${CHANGES_FILE_NEW}"
+        	    cp /dev/null "\${CHANGES_FILE_NEW}"
 
         	    IFS="
         	"
@@ -167,9 +167,9 @@ runs:
         	    in_sha1=
         	    in_sha256=
 
-        	    for line_orig in $(cat "${CHANGES_FILE}" ) ; do
-        	        if echo "${line_orig}" | grep --perl-regexp --ignore-case --quiet '^Files:$' ; then
-        	            echo "${line_orig}" >>"${CHANGES_FILE_NEW}"
+        	    for line_orig in \$(cat "\${CHANGES_FILE}" ) ; do
+        	        if echo "\${line_orig}" | grep --perl-regexp --ignore-case --quiet '^Files:\$' ; then
+        	            echo "\${line_orig}" >>"\${CHANGES_FILE_NEW}"
         	            in_files="y"
         	            in_sha1=
         	            in_sha256=
@@ -178,8 +178,8 @@ runs:
         	            continue
         	        fi
 
-        	        if echo "${line_orig}" | grep --perl-regexp --ignore-case --quiet '^Checksums-Sha1:$' ; then
-        	            echo "${line_orig}" >>"${CHANGES_FILE_NEW}"
+        	        if echo "\${line_orig}" | grep --perl-regexp --ignore-case --quiet '^Checksums-Sha1:\$' ; then
+        	            echo "\${line_orig}" >>"\${CHANGES_FILE_NEW}"
         	            in_sha1="y"
         	            in_files=
         	            in_sha256=
@@ -188,8 +188,8 @@ runs:
         	            continue
         	        fi
 
-        	        if echo "${line_orig}" | grep --perl-regexp --ignore-case --quiet '^Checksums-Sha256:$' ; then
-        	            echo "${line_orig}" >>"${CHANGES_FILE_NEW}"
+        	        if echo "\${line_orig}" | grep --perl-regexp --ignore-case --quiet '^Checksums-Sha256:\$' ; then
+        	            echo "\${line_orig}" >>"\${CHANGES_FILE_NEW}"
         	            # echo
         	            # echo "We are in Sha256 now ..."
         	            in_sha256="y"
@@ -198,90 +198,90 @@ runs:
         	            continue
         	        fi
 
-        	        if [[ "${in_files}" ]] ; then
+        	        if [[ "\${in_files}" ]] ; then
         	            in_sha1=
         	            in_sha256=
 
-        	            if echo "${line_orig}" | grep --perl-regexp --ignore-case --quiet '^\S' ; then
+        	            if echo "\${line_orig}" | grep --perl-regexp --ignore-case --quiet '^\S' ; then
         	                # echo "And out."
         	                in_files=
-        	            elif echo "${line_orig}" | grep --perl-regexp --ignore-case --quiet '^\s[0-9a-f]+\s+' ; then
-        	                file=$( echo "${line_orig}" | sed -e 's/^[ 	][ 	]*//' \
+        	            elif echo "\${line_orig}" | grep --perl-regexp --ignore-case --quiet '^\s[0-9a-f]+\s+' ; then
+        	                file=\$( echo "\${line_orig}" | sed -e 's/^[ 	][ 	]*//' \
         	                                             -e 's/[0-9a-f][0-9a-f]*[ 	][ 	]*//i' \
         	                                             -e 's/^[1-9][0-9]*[ 	][ 	]*//i' \
         	                                             -e 's/^[^ 	][^ 	]*[ 	][ 	]*//' \
         	                                             -e 's/^[^ 	][^ 	]*[ 	][ 	]*//'
         	                     )
-        	                line_new=" ${FILE_MD5["${file}"]}"
-        	                line_new+=" ${FILE_SIZE["${file}"]}"
-        	                line_new+=" ${FILE_SECTION["${file}"]}"
-        	                line_new+=" ${FILE_PRIORITY["${file}"]}"
-        	                line_new+=" ${file}"
-        	                echo "${line_new}" >>"${CHANGES_FILE_NEW}"
+        	                line_new=" \${FILE_MD5["\${file}"]}"
+        	                line_new+=" \${FILE_SIZE["\${file}"]}"
+        	                line_new+=" \${FILE_SECTION["\${file}"]}"
+        	                line_new+=" \${FILE_PRIORITY["\${file}"]}"
+        	                line_new+=" \${file}"
+        	                echo "\${line_new}" >>"\${CHANGES_FILE_NEW}"
         	                continue
         	            else
-        	                echo "${line_orig}" >>"${CHANGES_FILE_NEW}"
+        	                echo "\${line_orig}" >>"\${CHANGES_FILE_NEW}"
         	                continue
         	            fi
         	        fi
 
-        	        if [[ "${in_sha1}" ]] ; then
+        	        if [[ "\${in_sha1}" ]] ; then
         	            # echo "We are in Sha1 ..."
         	            in_files=
         	            in_sha256=
 
-        	            if echo "${line_orig}" | grep --perl-regexp --ignore-case --quiet '^\S' ; then
+        	            if echo "\${line_orig}" | grep --perl-regexp --ignore-case --quiet '^\S' ; then
         	                in_sha1=
         	                # echo "And out."
-        	            elif echo "${line_orig}" | grep --perl-regexp --ignore-case --quiet '^\s[0-9a-f]+\s+' ; then
-        	                file=$( echo "${line_orig}" | sed -e 's/^[ 	][ 	]*//' \
+        	            elif echo "\${line_orig}" | grep --perl-regexp --ignore-case --quiet '^\s[0-9a-f]+\s+' ; then
+        	                file=\$( echo "\${line_orig}" | sed -e 's/^[ 	][ 	]*//' \
         	                                                  -e 's/[0-9a-f][0-9a-f]*[ 	][ 	]*//i' \
         	                                                  -e 's/^[1-9][0-9]*[ 	][ 	]*//i'
         	                     )
-        	                line_new=" ${FILE_SHA1["${file}"]}"
-        	                line_new+=" ${FILE_SIZE["${file}"]}"
-        	                line_new+=" ${file}"
-        	                echo "${line_new}" >>"${CHANGES_FILE_NEW}"
+        	                line_new=" \${FILE_SHA1["\${file}"]}"
+        	                line_new+=" \${FILE_SIZE["\${file}"]}"
+        	                line_new+=" \${file}"
+        	                echo "\${line_new}" >>"\${CHANGES_FILE_NEW}"
         	                continue
         	            else
-        	                echo "${line_orig}" >>"${CHANGES_FILE_NEW}"
+        	                echo "\${line_orig}" >>"\${CHANGES_FILE_NEW}"
         	                continue
         	            fi
         	        fi
 
-        	        if [[ "${in_sha256}" ]] ; then
+        	        if [[ "\${in_sha256}" ]] ; then
         	            # echo "We are in Sha256 ..."
         	            in_files=
         	            in_sha1=
 
-        	            if echo "${line_orig}" | grep --perl-regexp --ignore-case --quiet '^\S' ; then
+        	            if echo "\${line_orig}" | grep --perl-regexp --ignore-case --quiet '^\S' ; then
         	                in_sha256=
         	                # echo "And out."
-        	            elif echo "${line_orig}" | grep --perl-regexp --ignore-case --quiet '^\s[0-9a-f]+\s+' ; then
-        	                file=$( echo "${line_orig}" | sed -e 's/^[ 	][ 	]*//' \
+        	            elif echo "\${line_orig}" | grep --perl-regexp --ignore-case --quiet '^\s[0-9a-f]+\s+' ; then
+        	                file=\$( echo "\${line_orig}" | sed -e 's/^[ 	][ 	]*//' \
         	                                                  -e 's/[0-9a-f][0-9a-f]*[ 	][ 	]*//i' \
         	                                                  -e 's/^[1-9][0-9]*[ 	][ 	]*//i'
         	                     )
-        	                line_new=" ${FILE_SHA256["${file}"]}"
-        	                line_new+=" ${FILE_SIZE["${file}"]}"
-        	                line_new+=" ${file}"
-        	                echo "${line_new}" >>"${CHANGES_FILE_NEW}"
+        	                line_new=" \${FILE_SHA256["\${file}"]}"
+        	                line_new+=" \${FILE_SIZE["\${file}"]}"
+        	                line_new+=" \${file}"
+        	                echo "\${line_new}" >>"\${CHANGES_FILE_NEW}"
         	                continue
         	            else
-        	                echo "${line_orig}" >>"${CHANGES_FILE_NEW}"
+        	                echo "\${line_orig}" >>"\${CHANGES_FILE_NEW}"
         	                continue
         	            fi
         	        fi
 
-        	        echo "${line_orig}" >>"${CHANGES_FILE_NEW}"
+        	        echo "\${line_orig}" >>"\${CHANGES_FILE_NEW}"
 
         	    done
 
         	    IFS=
 
         	    echo
-        	    echo "Created '${CHANGES_FILE_NEW}':"
-        	    cat "${CHANGES_FILE_NEW}"
+        	    echo "Created '\${CHANGES_FILE_NEW}':"
+        	    cat "\${CHANGES_FILE_NEW}"
 
         	}
 
@@ -290,32 +290,32 @@ runs:
         	    local cmd
 
         	    echo
-        	    echo "Differences between '${CHANGES_FILE}' and '${CHANGES_FILE_NEW}':"
-        	    if diff --unified --color "${CHANGES_FILE}" "${CHANGES_FILE_NEW}" ; then
-        	        echo "The files are identical, removing '${CHANGES_FILE_NEW}'."
+        	    echo "Differences between '\${CHANGES_FILE}' and '\${CHANGES_FILE_NEW}':"
+        	    if diff --unified --color "\${CHANGES_FILE}" "\${CHANGES_FILE_NEW}" ; then
+        	        echo "The files are identical, removing '\${CHANGES_FILE_NEW}'."
         	        echo
-        	        cmd="rm --verbose \"${CHANGES_FILE_NEW}\""
-        	        echo "Executing: ${cmd}"
-        	        # eval ${cmd}
+        	        cmd="rm --verbose \\"\${CHANGES_FILE_NEW}\\""
+        	        echo "Executing: \${cmd}"
+        	        # eval \${cmd}
         	        return
         	    fi
 
         	    echo
         	    echo "Swapping changes files ..."
 
-        	    cmd="mv --verbose --no-clobber \"${CHANGES_FILE}\" \"${CHANGES_FILE_ORIG}\""
-        	    echo "Executing: ${cmd}"
-        	    # eval ${cmd}
+        	    cmd="mv --verbose --no-clobber \\"\${CHANGES_FILE}\\" \\"\${CHANGES_FILE_ORIG}\\""
+        	    echo "Executing: \${cmd}"
+        	    # eval \${cmd}
 
-        	    cmd="mv --verbose --no-clobber \"${CHANGES_FILE_NEW}\" \"${CHANGES_FILE}\""
-        	    echo "Executing: ${cmd}"
-        	    # eval ${cmd}
+        	    cmd="mv --verbose --no-clobber \\"\${CHANGES_FILE_NEW}\\" \\"\${CHANGES_FILE}\\""
+        	    echo "Executing: \${cmd}"
+        	    # eval \${cmd}
         	}
 
         	main() {
-        	    echo "Called: $0 $*"
+        	    echo "Called: \$0 \$*"
         	    echo
-        	    init "$@"
+        	    init "\$@"
 
         	    get_files
         	    check_files
@@ -324,9 +324,9 @@ runs:
         	}
 
 
-        	# main "$@"
-        	echo "Called: $0 $*"
-        	init "$1"
+        	# main "\$@"
+        	echo "Called: \$0 \$*"
+        	init "\$1"
 
         	get_files
         	check_files
