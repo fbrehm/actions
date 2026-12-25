@@ -231,7 +231,7 @@ jobs:
       DEBIAN_VERSION: ${{ inputs.latest_debian_version }}
     steps:
       - name: "Checking out sources."
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: "Set and show Environment"
         shell: bash
@@ -351,7 +351,7 @@ jobs:
           echo "<-- EOF"
 
       - name: 'Upload Source Package'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: debian_sources
           path: debian/pkgs/*/*
@@ -380,7 +380,7 @@ jobs:
       MAN_SECTION: 1
     steps:
       - name: "Checking out sources."
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: "Set and show Environment"
         shell: bash
@@ -551,7 +551,7 @@ jobs:
           echo "<-- EOF"
 
       - name: 'Upload Source Package'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: debian_bin_pkgs_${{ matrix.version_prefix }}
           path: debian/pkgs/*/*

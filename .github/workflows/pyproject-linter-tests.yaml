@@ -50,7 +50,7 @@ jobs:
       ADDITIONAL_PATHS_YAMLLINT: ${{ inputs.additional_paths_yamllint }}
     steps:
       - name: "Checking out the sources."
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: "Preparing the Debian container"
         uses: fbrehm/actions/.github/actions/prepare-debian-container@main

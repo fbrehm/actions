@@ -208,7 +208,7 @@ jobs:
 
     steps:
       - name: "Checking out sources."
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: "Set and show Environment"
         shell: bash
@@ -555,7 +555,7 @@ jobs:
           find rpmdir/*RPMS -type f -print0 | xargs --null --no-run-if-empty ls -l -d --color=always
 
       - name: 'Upload RPM Packages'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rpm_pkgs_el${{ matrix.el_version }}
           path: |

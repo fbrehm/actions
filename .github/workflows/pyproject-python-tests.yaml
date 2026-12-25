@@ -109,7 +109,7 @@ jobs:
     container: python:${{ matrix.python_version }}
     steps:
       - name: "Checking out sources."
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: "Show Environment"
         shell: bash

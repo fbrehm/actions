@@ -64,7 +64,7 @@ jobs:
     steps:
 
       - name: "Checking out sources."
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: "Downloading all artifacts."
         uses: actions/download-artifact@v4
@@ -79,20 +79,28 @@ jobs:
       - name: 'Sorting all artifacts'
         shell: bash
         run: |
-          mv -vi artifacts/python_pkgs artifacts/python
+          echo "Renaming directory of Python packages ..."
+          mv --verbose --interactive artifacts/python_pkgs artifacts/python
 
-          mkdir -pv artifacts/debian artifacts/el
-          mv -vi artifacts/debian_bin_pkgs_*/* artifacts/debian/
-          mv -vi artifacts/debian_sources/src artifacts/debian/
-          rmdir -v artifacts/debian_bin_pkgs_* artifacts/debian_sources
+          echo -e "\nMoving Debian/Ubuntu packages to the right place ..."
+          mkdir --parents --verbose artifacts/debian
+          for dir in artifacts/debian_bin_pkgs_*/* artifacts/debian_pkgs_*/* artifacts/debian_sources/src ; do
+              if [[ -d "${dir}" ]] ; then
+                  mv --verbose --interactive "${dir}" artifacts/debian/
+                  rmdir --parents --verbose "${dir}" || true
+              fi
+          done
+          rmdir --parents --verbose artifacts/debian_* || true
 
+          echo -e "\nMoving RPM packages to the right place ..."
           for el_version in 7 8 9 10 ; do
             if [[ -d artifacts/rpm_pkgs_el${el_version} ]]; then
-              mkdir -pv artifacts/el/el-${el_version}
-              mv -vi artifacts/rpm_pkgs_el${el_version}/*/*/*.rpm artifacts/rpm_pkgs_el${el_version}/*/*.rpm artifacts/el/el-${el_version}/
+              mkdir --parents --verbose artifacts/el/el-${el_version}
+              find artifacts/rpm_pkgs_el${el_version} -type f -print0 -iname '*.rpm' | \
+                  xargs --null --no-run-if-empty -I{} mv --verbose --interactive {} artifacts/el/el-${el_version}/
+              rmdir --parents --verbose·artifacts/rpm_pkgs_el${el_version} || true
             fi
           done
-          rm -rv artifacts/rpm_pkgs_el*
 
           echo -e "\nAll sorted artifacts:"
           find artifacts -print0 | xargs --null --no-run-if-empty ls -l -d --color=always
@@ -130,7 +138,7 @@ jobs:
       - 'deploy_to_repo'
     steps:
       - name: Sending message
-        uses: dawidd6/action-send-mail@v3
+        uses: dawidd6/action-send-mail@v25
         with:
           # mail server settings
           # connection_url: "${{ inputs.smtp_protocol }}://${{ secrets.smtp_user }}:${{ secrets.smtp_password }}@${{ inputs.smtp_server_address }}:${{ inputs.smtp_server_port }}"

@@ -32,7 +32,7 @@ jobs:
     container: python:3.12
     steps:
       - name: Check out sources
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Preparing the Debian container
         uses: fbrehm/prepare-debian-container@main
         with:
