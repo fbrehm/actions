@@ -44,7 +44,7 @@ jobs:
 
     steps:
       - name: "Checking out sources."
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: 'Check for pyproject.toml'
         shell: bash

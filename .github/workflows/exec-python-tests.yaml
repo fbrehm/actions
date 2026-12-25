@@ -78,7 +78,7 @@ jobs:
       LC_ALL: ${{ matrix.language }}
     steps:
       - name: "Checking out sources."
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: "Show Environment"
         shell: bash
         run: |

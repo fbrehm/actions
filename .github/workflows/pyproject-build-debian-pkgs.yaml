@@ -273,7 +273,7 @@ jobs:
     steps:
       - name: "Checking out sources."
         id: checkout-sources
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: 'Adding Debian repo definitions of Frank Brehm'
         id: add-fbrehm-apt-repo
@@ -653,7 +653,7 @@ jobs:
 
       - name: 'Upload Source Package'
         id: upload-source-artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: debian_pkgs_${{ matrix.version_prefix }}
           path: debian/pkgs/*/*

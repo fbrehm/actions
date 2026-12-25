@@ -39,7 +39,7 @@ jobs:
       PYPI_TOKEN_GIVEN: ${{ secrets.pypi_token && 'given' || 'NOT given' }}
     steps:
       - name: "Checking out the sources."
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: "Preparing the Debian container"
         uses: fbrehm/actions/.github/actions/prepare-debian-container@main
@@ -161,7 +161,7 @@ jobs:
         run: ls -l --color=always dist/
 
       - name: 'Upload Python Package'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: ${{ github.ref_name == 'main' || github.ref_name == 'master' || startsWith(github.ref_name, 'test') || startsWith(github.ref_name, 'build') || github.ref_type == 'tag' }}
         with:
           name: python_pkgs

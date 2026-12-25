@@ -252,7 +252,7 @@ jobs:
     steps:
       - name: "Checking out sources."
         id: checkout-sources
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: "Set and show Environment"
         id: set-environment
@@ -906,7 +906,7 @@ jobs:
 
       - name: 'Upload RPM Packages'
         id: upload-pkgs
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rpm_pkgs_el${{ matrix.el_version }}
           path: |
